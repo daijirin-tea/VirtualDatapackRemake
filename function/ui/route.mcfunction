@@ -1,8 +1,11 @@
 # 実行する処理は固定の選択肢から決める
-execute if data storage mc_fs: ui.request{op:"root"} run return run function mc_fs:ui/open/main
+execute if data storage mc_fs: ui.request{op:"root"} run data modify storage mc_fs: ui.view.key.path set value ""
 execute if data storage mc_fs: ui.request{op:"select"} run return run function mc_fs:ui/select with storage mc_fs: ui.request
 execute if data storage mc_fs: ui.request{op:"up"} run return run function mc_fs:ui/up
-execute if data storage mc_fs: ui.request{op:"next"} run return run function mc_fs:ui/page
+execute if data storage mc_fs: ui.request{op:"next"} run return run function mc_fs:ui/next
+execute if data storage mc_fs: ui.request{op:"previous"} run return run function mc_fs:ui/previous
+execute if data storage mc_fs: ui.request{op:"toggle"} run return run function mc_fs:ui/toggle with storage mc_fs: ui.request
+execute if data storage mc_fs: ui.request{op:"collapse"} run data modify storage mc_fs: ui.view.opened set value []
 execute if data storage mc_fs: ui.request{op:"new"} run return run function mc_fs:ui/form/new with storage mc_fs: ui.view
 execute if data storage mc_fs: ui.request{op:"folder"} run return run function mc_fs:ui/form/folder with storage mc_fs: ui.view
 execute if data storage mc_fs: ui.request{op:"edit"} run return run function mc_fs:ui/edit

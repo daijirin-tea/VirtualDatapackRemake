@@ -50,6 +50,15 @@ type ExistsResult = (struct { ok: 1b, exists: 1b, kind: ("file" | "directory") }
 
 type Entry = (RootDirectory | Directory | FileEntry)
 
+// 名前は表示用、キーは移動・開閉用の完全なパス
+struct TreeRow {
+    key: PathInput,
+    name: string,
+    branch: string,
+    kind: ("file" | "directory"),
+    opened?: (0b | 1b)
+}
+
 // 画面の選択対象と一覧をプレイヤーごとに保持する
 struct Session {
     commands: struct {
@@ -61,8 +70,10 @@ struct Session {
     token: int,
     key: PathInput,
     parent?: string,
-    rows?: [string],
-    remaining?: [string],
+    opened: [PathInput],
+    rows?: [TreeRow],
+    remaining?: [TreeRow],
+    previous?: [[TreeRow]],
     field: string,
     text: string
 }

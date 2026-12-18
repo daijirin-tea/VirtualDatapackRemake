@@ -1,4 +1,4 @@
-$data modify storage mc_fs: ui.line set value {code:$(token)12,branch:" └ ",color:"white"}
-execute if data storage mc_fs: ui.view.rows[3] run data modify storage mc_fs: ui.line.branch set value " ├ "
-data modify storage mc_fs: ui.line.key.path set from storage mc_fs: ui.view.rows[2]
-function mc_fs:ui/row/render with storage mc_fs: ui.line
+data modify storage mc_fs: ui.line set from storage mc_fs: ui.view.rows[2]
+$data modify storage mc_fs: ui.line.code set value $(token)12
+$data modify storage mc_fs: ui.line.toggle set value $(token)22
+function mc_fs:ui/row/render
