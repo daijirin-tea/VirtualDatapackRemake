@@ -1,1 +1,36 @@
+scoreboard objectives add vdp_remake.out_of_frame_common dummy
+scoreboard objectives add vdp_remake.out_of_frame_success dummy
+scoreboard objectives add vdp_remake.out_of_frame_result dummy
+
+scoreboard objectives add vdp_remake.index dummy
+scoreboard objectives add vdp_remake.start_index dummy
+scoreboard objectives add vdp_remake.end_index dummy
+scoreboard objectives add vdp_remake.escaped dummy
 scoreboard objectives add vdp_remake.success dummy
+scoreboard objectives add vdp_remake.error dummy
+scoreboard objectives add vdp_remake.mode dummy
+scoreboard objectives add vdp_remake.line_start dummy
+scoreboard objectives add vdp_remake.ends_with_colon dummy
+scoreboard objectives add vdp_remake.zero dummy
+scoreboard objectives add vdp_remake.macro_argument_exist dummy
+scoreboard objectives add vdp_remake.depth dummy
+scoreboard objectives add vdp_remake.split_count dummy
+scoreboard objectives add vdp_remake.common dummy
+scoreboard objectives add vdp_remake.common2 dummy
+scoreboard objectives add vdp_remake.common3 dummy
+scoreboard objectives add vdp_remake.common4 dummy
+scoreboard objectives add vdp_remake.tick dummy
+scoreboard objectives add vdp_remake.continue dummy
+scoreboard objectives add vdp_remake.continue2 dummy
+scoreboard objectives add vdp_remake.result dummy
+scoreboard objectives add vdp_remake.selected dummy
+
+data modify storage vdp_remake: special_value.double.infinity set value 179769313486231580793728971405303415079934132710037826936173778980444968292764750946649017977587207096330286416692887910946555547851940402630657488671505820681908902000708383676273854845817711531764475730270069855571366959622842914819860834936475292719074168444365510704342711559699508093042880177904174497791d
+data modify storage vdp_remake: special_value.double.negative_infinity set value -179769313486231580793728971405303415079934132710037826936173778980444968292764750946649017977587207096330286416692887910946555547851940402630657488671505820681908902000708383676273854845817711531764475730270069855571366959622842914819860834936475292719074168444365510704342711559699508093042880177904174497791d
+
+execute unless data storage vdp_remake: function_context[] run data modify storage vdp_remake: function_context set value []
+execute unless data storage vdp_remake: schedules[] run data modify storage vdp_remake: schedules set value []
+
+
+# 依存パックの初期化を待つ
+schedule function vdp_remake:reload 1t replace

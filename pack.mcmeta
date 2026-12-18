@@ -1,6 +1,6 @@
 {
   "pack": {
-    "description": "Remake of VirtualDatapack",
+    "description": "VirtualDatapackRemake mc26.4.1-v0.1.0 仮想データパックの読込と実行",
     "min_format": 129,
     "max_format": 129
   }
