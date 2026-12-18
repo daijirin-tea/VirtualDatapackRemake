@@ -22,10 +22,11 @@ data remove storage vdp_remake: w.data.letter
 data modify storage vdp_remake: w.data.letter set string storage vdp_remake: w.data.path 0 1
 execute if score $vdp_remake vdp_remake.common matches 0 unless data storage vdp_remake: w.data{letter:"#"} run function vdp_remake:mcfunction/split_function/path_join_1 with storage vdp_remake: w.data
 execute if data storage vdp_remake: w.data{letter:":"} run function vdp_remake:mcfunction/split_function/path_join_2 with storage vdp_remake: w.data
-execute if data storage vdp_remake: w.data{letter:"#"} run data modify storage vdp_remake: w.data.path set string storage vdp_remake: w.data.path 1
+execute if score $vdp_remake vdp_remake.common matches 0 if data storage vdp_remake: w.data{letter:"#"} run data modify storage vdp_remake: w.data.path set string storage vdp_remake: w.data.path 1
 execute if score $vdp_remake vdp_remake.common matches 0 if data storage vdp_remake: w.data{letter:"#"} run function vdp_remake:mcfunction/split_function/path_join_3 with storage vdp_remake: w.data
 data remove storage vdp_remake: w.data.letter
 data modify storage vdp_remake: w.data.letter set string storage vdp_remake: w.data.path 0 2
+execute if data storage vdp_remake: w.data{letter:"#:"} run data modify storage vdp_remake: w.data.path set string storage vdp_remake: w.data.path 1
 execute if data storage vdp_remake: w.data{letter:"#:"} run function vdp_remake:mcfunction/split_function/path_join_4 with storage vdp_remake: w.data
 
 data modify storage vdp_remake: w.data.output set value [{type:"function"}]
