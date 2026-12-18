@@ -9,9 +9,99 @@ struct Frame {
         score: int
     }]
 }
-
+type Item = (struct {
+    type: "file",
+    name: string, //拡張子前
+    extension: string, //.含む
+    value: string
+} | struct {
+    type: "directory",
+    name: string,
+    items: [Item]
+})
+type FourOutput = (struct {
+    type: "normal",
+    function: 0b,
+    value: string
+} | struct {
+    type: "normal",
+    function: 1b,
+    value: FourOutputNormalValue
+} | struct {
+    type: "macro",
+    function: (0b | 1b),
+    value: [(string | struct {name:string})]
+})
+type FourOutputNormalValue = [(string | struct {
+    type: "function",
+    path: string,
+    arguments_compound?: string,
+    arguments_path?: string
+} | struct {
+    type: "schedule_function",
+    path: string,
+    tick: int,
+    append: (0b | 1b)
+} | struct {
+    type: "schedule_clear",
+    path: string
+} | struct {
+    type: "debug_function",
+    path: string
+} | struct {
+    type: "execute_if_unless_function",
+    path: string
+})]
+type FiveOutput = (struct {
+    type: "normal",
+    can_execute_after_return: (0b | 1b),
+    value: string
+} | struct {
+    type: "macro",
+    function: (0b | 1b),
+    value: [(string | struct {name:string})]
+})
 dispatch minecraft:storage["vdp_remake:"] to struct {
     frames: [Frame],
     w: Frame,
-    temp: Frame
+    temporary: Frame,
+    logs: [string],
+    util: Frame,
+    special_value: struct {
+        "double": struct {
+            infinity: double,
+            negative_infinity: double
+        }
+    },
+    loaded: struct {
+        function: struct {
+            four?: [struct {
+                path: string,
+                base_value: string,
+                value: FourOutput
+            }],
+            five?: [struct {
+                path: string,
+                value: FiveOutput
+            }]
+        },
+        tags_function: struct {
+            one?: [struct {
+                path: string,
+                value: [struct {required:(0b|1b),id:string,from:string}]
+            }],
+            two?: [struct {
+                path: string,
+                value: [string]
+            }]
+        }
+    },
+    function_context: [[struct {[string]:any}]],
+    queue: struct {[string]: any},
+    schedules: [struct {
+        path: string,
+        left_tick: int
+    }],
+    out_of_frame: struct {[string]:any},
+    fs_error?: string
 }
