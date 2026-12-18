@@ -1,0 +1,1 @@
+scoreboard objectives add vdp_remake.success dummy
