@@ -25,5 +25,5 @@ $execute if data storage mc_fs: ui.view.opened[0] run tellraw @s {text:"[すべ�
 $execute if data storage mc_fs: ui.view.previous[0] run tellraw @s {text:"[前の16件]",color:"aqua",click_event:{action:"run_command",command:"trigger mc_fs.ui set $(token)28"}}
 $execute if data storage mc_fs: ui.view.remaining[0] run tellraw @s {text:"[次の16件] ",color:"aqua",click_event:{action:"run_command",command:'trigger mc_fs.ui set $(token)06'}}
 $tellraw @s [{text:"[＋ ファイル] ",color:"green",click_event:{action:"run_command",command:'trigger mc_fs.ui set $(token)04'}},{text:"[＋ フォルダー] ",color:"green",click_event:{action:"run_command",command:'trigger mc_fs.ui set $(token)05'}}]
-$execute if data storage mc_fs: ui.view.parent unless data storage mc_fs: ui.view.rows[0] run tellraw @s {text:"[空のフォルダーを削除] ",color:"red",click_event:{action:"run_command",command:'trigger mc_fs.ui set $(token)08'}}
+$execute if data storage mc_fs: ui.view.parent run tellraw @s {text:"[フォルダーを削除] ",color:"red",click_event:{action:"run_command",command:'trigger mc_fs.ui set $(token)08'}}
 function mc_fs:ui/clipboard/buttons with storage mc_fs: ui.view

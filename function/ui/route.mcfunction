@@ -1,5 +1,8 @@
+execute if data storage mc_fs: ui.request{op:"confirm_final"} run return run function mc_fs:ui/confirm_final with storage mc_fs: ui.view
+execute if data storage mc_fs: ui.request{op:"operations"} run return run function mc_fs:ui/operations with storage mc_fs: ui.view
 execute if data storage mc_fs: ui.request{op:"export"} run return run function mc_fs:ui/clipboard/copy/main
 execute if data storage mc_fs: ui.request{op:"import_form"} run data modify storage mc_fs: ui.view.placeholder set value "$(bundle)"
+execute if data storage mc_fs: ui.request{op:"import_form"} run function mc_fs:ui/shell/import_links with storage mc_fs: ui.view
 execute if data storage mc_fs: ui.request{op:"import_form"} run return run function mc_fs:ui/shell/import with storage mc_fs: ui.view
 execute if data storage mc_fs: ui.request{op:"import"} run return run function mc_fs:ui/shell/parse with storage mc_fs: ui.request
 execute if data storage mc_fs: ui.view.rows if data storage mc_fs: ui.view.parent run data modify storage mc_fs: ui.suffix set value "/"
