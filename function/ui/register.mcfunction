@@ -52,3 +52,4 @@ $execute if data storage mc_fs: ui.view.parent run data modify storage mc_fs: ui
 $execute if data storage mc_fs: ui.view.parent run data modify storage mc_fs: ui.view.commands."$(token)35" set value {op:"export",shell:"bash"}
 
 $data modify storage mc_fs: ui.view.commands."$(token)36" set value {op:"operations"}
+$data modify storage mc_fs: ui.view.commands."$(token)38" set value {op:"cancel_import"}
