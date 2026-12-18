@@ -1,0 +1,42 @@
+# mc_fs の使い方
+
+`mc26.4.1-v0.1.0` は `nbt_util` の型判定と文字列分割を利用します。名前空間だけを取り込む場合はロード時に `mc_fs:load` と `nbt_util:load` を呼び出してください。
+
+## パスとファイル内容
+
+ルートは空文字列 `""`、その下は `demo/data` のように指定します。大文字と小文字を区別します。先頭・末尾のスラッシュ、連続するスラッシュ、要素としての `.` と `..` は無効です。親ディレクトリは先に作成してください。
+
+本文には文字列、行のリスト、複合タグ、バイト配列など任意の NBT を指定できます。拡張子による変換は行いません。
+
+## 使用例
+
+```mcfunction
+data modify storage mc_fs: frames append value {input:{path:"demo"}}
+function mc_fs:mkdir/main
+data get storage mc_fs: frames[-1].output
+
+data modify storage mc_fs: frames[-1].input set value {path:"demo/hello.mcfunction",content:["say こんにちは"]}
+function mc_fs:write/main
+data get storage mc_fs: frames[-1].output
+
+function mc_fs:read/main
+data get storage mc_fs: frames[-1].output
+data remove storage mc_fs: frames[-1]
+```
+
+各呼び出しで `frames[-1].output` が置き換わります。結果を使い終えたら呼び出し側でフレームを削除します。
+
+## 関数一覧
+
+共通入力は `{path:string}` です。成功時は `{ok:1b}` に表の項目が加わります。失敗時は `{ok:0b,error:string}` が返ります。
+
+| 関数 | 操作と成功時の追加項目 |
+| --- | --- |
+| `mc_fs:mkdir/main` | ディレクトリを1階層作成 |
+| `mc_fs:write/main` | 入力の `content` で新規作成または上書き |
+| `mc_fs:read/main` | 本文を `content` に返す |
+| `mc_fs:list/main` | 直下のファイルとディレクトリをルートからのパスで `paths` に返す |
+| `mc_fs:exists/main` | 存在すれば `exists:1b` と `kind`（`file` または `directory`）、なければ `exists:0b` |
+| `mc_fs:delete/main` | ファイルまたは空ディレクトリを削除 |
+
+入力不備は `invalid_path` または `missing_content`、親がないかファイルなら `missing_parent`、作成先の重複は `already_exists` です。対象がない場合は `not_found`、種類が違う場合は `is_directory` または `not_directory` です。ルートの削除は `root`、子が残るディレクトリの削除は `not_empty` で拒否します。

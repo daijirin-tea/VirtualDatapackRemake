@@ -10,7 +10,41 @@ struct Frame {
     }]
 }
 
+// ルートだけは親を持たない
+struct Directory {
+    path: string,
+    parent?: string,
+    kind: "directory"
+}
+
+struct FileEntry {
+    path: string,
+    parent: string,
+    kind: "file",
+    content: any
+}
+
+struct PathInput {
+    path: string
+}
+
+struct WriteInput {
+    path: string,
+    content: any
+}
+
+struct Failure {
+    ok: 0b,
+    error: ("invalid_path" | "missing_content" | "missing_parent" | "already_exists" | "not_found" | "not_directory" | "is_directory" | "not_empty" | "root")
+}
+
+type ChangeResult = (struct { ok: 1b } | Failure)
+type ReadResult = (struct { ok: 1b, content: any } | Failure)
+type ListResult = (struct { ok: 1b, paths: [string] } | Failure)
+type ExistsResult = (struct { ok: 1b, exists: 1b, kind: ("file" | "directory") } | struct { ok: 1b, exists: 0b } | Failure)
+
 dispatch minecraft:storage["mc_fs:"] to struct {
+    entries: [(Directory | FileEntry)],
     frames: [Frame],
     w: Frame,
     temp: Frame
