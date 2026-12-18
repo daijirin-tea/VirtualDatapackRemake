@@ -52,7 +52,20 @@ data get storage vdp_remake: frames[-1].output
 data remove storage vdp_remake: frames[-1]
 ```
 
-この例の出力は `{success:1b,result:7}` です。戻り値を使う場合は仮想関数に明示的な `return` を書きます。タグは `path:"#minecraft:load"` のように指定し、マクロ引数は `input.arguments_compound` に渡します。
+タグは `path:"#minecraft:load"` のように指定し、マクロ引数は `input.arguments_compound` に渡します。
+
+### 戻り値
+
+`function vdp_remake:run/main` の成否と戻り値は、仮想関数の結果に従います。
+
+| 仮想関数の終了方法 | success | result | `frames[-1].output` |
+| --- | --- | --- | --- |
+| `return 7` | 1 | 7 | `{success:1b,result:7}` |
+| `return 0` | 1 | 0 | `{success:1b,result:0}` |
+| `return fail` または未登録の関数 | 0 | 0 | `{success:0b,result:0}` |
+| `return` なし（void） | なし | なし | `{}` |
+
+void の場合は `execute store` の保存先も更新されません。保存先を再利用する場合は呼び出し前に消去してください。フレーム出力は毎回初期化されるため、`execute unless data storage vdp_remake: frames[-1].output.success` で void を判定できます。
 
 旧版の呼び出し規約を使う場合は `function_context` に `[{path:"example:hello"}]` を追加して `vdp_remake:execute_with_context/main` を呼び、追加した配列を削除します。仮想パックの再読込をフレームから呼ぶ場合は空のフレームを積み、`vdp_remake:v_reload/main` の `output.logs` を取得してから外します。
 
