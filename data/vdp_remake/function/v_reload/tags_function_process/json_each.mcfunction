@@ -3,13 +3,13 @@ execute store success score $vdp_remake vdp_remake.success run data modify stora
 execute if score $vdp_remake vdp_remake.success matches 0 run return 1
 data remove storage vdp_remake: w.data.values[0]
 
-execute unless data storage vdp_remake: w.data.value{type:"string"} unless data storage vdp_remake: w.data.value{type:"compound"}.value[{key:"id"}].value{type:"string"} run return run scoreboard players set $vdp_remake vdp_remake.continue 0
+execute unless data storage vdp_remake: w.data.value{type:"string"} unless data storage vdp_remake: w.data.value{type:"object"}.value[{key:"id"}].value{type:"string"} run return run scoreboard players set $vdp_remake vdp_remake.continue 0
 
-execute if data storage vdp_remake: w.data.value{type:"compound"} if data storage vdp_remake: w.data.value.value[{key:"required"}].value unless data storage vdp_remake: w.data.value{type:"compound"}.value[{key:"required"}].value{type:"boolean"} run return run scoreboard players set $vdp_remake vdp_remake.continue 0
+execute if data storage vdp_remake: w.data.value{type:"object"} if data storage vdp_remake: w.data.value.value[{key:"required"}].value unless data storage vdp_remake: w.data.value{type:"object"}.value[{key:"required"}].value{type:"boolean"} run return run scoreboard players set $vdp_remake vdp_remake.continue 0
 
 data modify storage vdp_remake: w.data.result_value set value {required:1b}
-execute if data storage vdp_remake: w.data.value{type:"compound"} if data storage vdp_remake: w.data.value.value[{key:"required"}].value run data modify storage vdp_remake: w.data.result_value.required set from storage vdp_remake: w.data.value{type:"compound"}.value[{key:"required"}].value.value
-execute if data storage vdp_remake: w.data.value{type:"compound"} run data modify storage vdp_remake: w.data.result_value.id set from storage vdp_remake: w.data.value.value[{key:"id"}].value.value
+execute if data storage vdp_remake: w.data.value{type:"object"} if data storage vdp_remake: w.data.value.value[{key:"required"}].value run data modify storage vdp_remake: w.data.result_value.required set from storage vdp_remake: w.data.value{type:"object"}.value[{key:"required"}].value.value
+execute if data storage vdp_remake: w.data.value{type:"object"} run data modify storage vdp_remake: w.data.result_value.id set from storage vdp_remake: w.data.value.value[{key:"id"}].value.value
 execute if data storage vdp_remake: w.data.value{type:"string"} run data modify storage vdp_remake: w.data.result_value.id set from storage vdp_remake: w.data.value.value
 data modify storage vdp_remake: w.data.result_value.from set from storage vdp_remake: w.data.input.datapack_path
 
