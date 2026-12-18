@@ -1,0 +1,3 @@
+tellraw @s " "
+$execute if data storage mc_fs: ui.view.parent run tellraw @s [{text:"[ルート] ",color:"aqua",click_event:{action:"run_command",command:'trigger mc_fs.ui set $(token)01'}},{text:"[上へ] ",color:"aqua",click_event:{action:"run_command",command:'trigger mc_fs.ui set $(token)02'}},{text:"[再表示] ",color:"gray",click_event:{action:"run_command",command:'trigger mc_fs.ui set $(token)03'}}]
+$execute unless data storage mc_fs: ui.view.parent run tellraw @s [{text:"[ルート] ",color:"aqua",click_event:{action:"run_command",command:'trigger mc_fs.ui set $(token)01'}},{text:"[上へ] ",color:"dark_gray"},{text:"[再表示] ",color:"gray",click_event:{action:"run_command",command:'trigger mc_fs.ui set $(token)03'}}]

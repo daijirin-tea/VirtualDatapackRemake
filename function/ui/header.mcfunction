@@ -1,5 +1,3 @@
 # 旧版と同じように前の画面をスクロールしてから描画する
 tellraw @s "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
-tellraw @s [{text:"◆ mc_fs  /",color:"#7a8790",bold:true},{storage:"mc_fs:",nbt:"ui.view.key.path",color:"white"}]
-$execute if data storage mc_fs: ui.view.parent run tellraw @s [{text:"[ルート] ",color:"aqua",click_event:{action:"run_command",command:'trigger mc_fs.ui set $(token)01'}},{text:"[上へ] ",color:"aqua",click_event:{action:"run_command",command:'trigger mc_fs.ui set $(token)02'}},{text:"[再表示] ",color:"gray",click_event:{action:"run_command",command:'trigger mc_fs.ui set $(token)03'}}]
-$execute unless data storage mc_fs: ui.view.parent run tellraw @s [{text:"[ルート] ",color:"aqua",click_event:{action:"run_command",command:'trigger mc_fs.ui set $(token)01'}},{text:"[上へ] ",color:"dark_gray"},{text:"[再表示] ",color:"gray",click_event:{action:"run_command",command:'trigger mc_fs.ui set $(token)03'}}]
+tellraw @s [{text:"◆ mc_fs  /",color:"#7a8790"},{storage:"mc_fs:",nbt:"ui.view.key.path",interpret:1b,color:"white"}]
