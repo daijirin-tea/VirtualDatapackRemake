@@ -1,4 +1,6 @@
+execute if data storage mc_fs: ui.view.rows if data storage mc_fs: ui.view.parent run data modify storage mc_fs: ui.suffix set value "/"
 # 実行する処理は固定の選択肢から決める
+execute if data storage mc_fs: ui.request{op:"jump"} run data modify storage mc_fs: ui.view.key.path set from storage mc_fs: ui.request.path
 execute if data storage mc_fs: ui.request{op:"root"} run data modify storage mc_fs: ui.view.key.path set value ""
 execute if data storage mc_fs: ui.request{op:"select"} run return run function mc_fs:ui/select with storage mc_fs: ui.request
 execute if data storage mc_fs: ui.request{op:"up"} run return run function mc_fs:ui/up

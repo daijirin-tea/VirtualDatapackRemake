@@ -1,0 +1,1 @@
+$data modify storage mc_fs: w.output prepend value {text:"/",color:"yellow",click_event:{action:"run_command",command:"trigger mc_fs.ui set $(token)01"},hover_event:{action:"show_text",value:"ルートに移動"}}

@@ -64,7 +64,8 @@ struct Session {
     commands: struct {
         [string]: struct {
             op: string,
-            index?: int
+            index?: int,
+            path?: string
         }
     },
     token: int,
