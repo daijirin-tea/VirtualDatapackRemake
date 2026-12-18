@@ -1,0 +1,17 @@
+struct Frame {
+    input?: any,
+    output?: any,
+    data?: struct {
+        [string]: any
+    },
+    scores?: [struct {
+        objective: string,
+        score: int
+    }]
+}
+
+dispatch minecraft:storage["mc_fs:"] to struct {
+    frames: [Frame],
+    w: Frame,
+    temp: Frame
+}

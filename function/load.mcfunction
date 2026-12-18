@@ -1,0 +1,1 @@
+scoreboard objectives add mc_fs.success dummy
