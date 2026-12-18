@@ -1,0 +1,2 @@
+tellraw @s [{text:"━━ mc_fs  ",color:"dark_aqua",bold:true},{text:"/",color:"white"},{storage:"mc_fs:",nbt:"ui.view.key.path",color:"white"}]
+$tellraw @s [{text:"[ルート] ",color:"aqua",click_event:{action:"run_command",command:'function mc_fs:ui/action {request:{token:$(token),op:"root"}}'}},{text:"[上へ] ",color:"aqua",click_event:{action:"run_command",command:'function mc_fs:ui/action {request:{token:$(token),op:"up"}}'}},{text:"[再表示] ",color:"gray",click_event:{action:"run_command",command:'function mc_fs:ui/action {request:{token:$(token),op:"refresh"}}'}}]

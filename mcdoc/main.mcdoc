@@ -11,9 +11,14 @@ struct Frame {
 }
 
 // ルートだけは親を持たない
+struct RootDirectory {
+    path: "",
+    kind: "directory"
+}
+
 struct Directory {
     path: string,
-    parent?: string,
+    parent: string,
     kind: "directory"
 }
 
@@ -43,8 +48,27 @@ type ReadResult = (struct { ok: 1b, content: any } | Failure)
 type ListResult = (struct { ok: 1b, paths: [string] } | Failure)
 type ExistsResult = (struct { ok: 1b, exists: 1b, kind: ("file" | "directory") } | struct { ok: 1b, exists: 0b } | Failure)
 
+type Entry = (RootDirectory | Directory | FileEntry)
+
+// 画面の選択対象と一覧をプレイヤーごとに保持する
+struct Session {
+    uuid: int[] @ 4,
+    token: int,
+    key: PathInput,
+    parent?: string,
+    rows?: [string],
+    remaining?: [string],
+    field: string,
+    text: string
+}
+
 dispatch minecraft:storage["mc_fs:"] to struct {
-    entries: [(Directory | FileEntry)],
+    // ルート、ディレクトリ、ファイルを格納する永続領域
+    entries: [Entry],
+    sessions: [Session],
+    ui?: struct {
+        [string]: any
+    },
     frames: [Frame],
     w: Frame,
     temp: Frame

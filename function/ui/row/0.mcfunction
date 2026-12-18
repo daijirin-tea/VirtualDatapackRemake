@@ -1,0 +1,1 @@
+$tellraw @s [{text:"  ›  ",color:"gold",click_event:{action:"run_command",command:'function mc_fs:ui/action {request:{token:$(token),op:"select",index:0}}'}},{nbt:"ui.view.rows[0]",storage:"mc_fs:",color:"white",underlined:true}]
