@@ -60,10 +60,21 @@ struct TreeRow {
 }
 
 // 画面の選択対象と一覧をプレイヤーごとに保持する
+struct Clipboard {
+    name: string,
+    items: [struct {
+        path: string,
+        kind: ("file" | "directory"),
+        content?: any
+    }]
+}
+
 struct Session {
+    clip?: Clipboard,
     commands: struct {
         [string]: struct {
             op: string,
+            shell?: ("ps" | "bash"),
             index?: int,
             path?: string
         }

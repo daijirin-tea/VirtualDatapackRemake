@@ -27,3 +27,26 @@ $execute if data storage mc_fs: ui.view.rows[6].opened run data modify storage m
 $execute if data storage mc_fs: ui.view.rows[7].opened run data modify storage mc_fs: ui.view.commands."$(token)27" set value {op:"toggle",index:7}
 $execute if data storage mc_fs: ui.view.previous[0] run data modify storage mc_fs: ui.view.commands."$(token)28" set value {op:"previous"}
 $execute if data storage mc_fs: ui.view.opened[0] if data storage mc_fs: ui.view.rows run data modify storage mc_fs: ui.view.commands."$(token)29" set value {op:"collapse"}
+$execute if data storage mc_fs: ui.view.rows[8] run data modify storage mc_fs: ui.view.commands."$(token)40" set value {op:"select",index:8}
+$execute if data storage mc_fs: ui.view.rows[8].opened run data modify storage mc_fs: ui.view.commands."$(token)50" set value {op:"toggle",index:8}
+$execute if data storage mc_fs: ui.view.rows[9] run data modify storage mc_fs: ui.view.commands."$(token)41" set value {op:"select",index:9}
+$execute if data storage mc_fs: ui.view.rows[9].opened run data modify storage mc_fs: ui.view.commands."$(token)51" set value {op:"toggle",index:9}
+$execute if data storage mc_fs: ui.view.rows[10] run data modify storage mc_fs: ui.view.commands."$(token)42" set value {op:"select",index:10}
+$execute if data storage mc_fs: ui.view.rows[10].opened run data modify storage mc_fs: ui.view.commands."$(token)52" set value {op:"toggle",index:10}
+$execute if data storage mc_fs: ui.view.rows[11] run data modify storage mc_fs: ui.view.commands."$(token)43" set value {op:"select",index:11}
+$execute if data storage mc_fs: ui.view.rows[11].opened run data modify storage mc_fs: ui.view.commands."$(token)53" set value {op:"toggle",index:11}
+$execute if data storage mc_fs: ui.view.rows[12] run data modify storage mc_fs: ui.view.commands."$(token)44" set value {op:"select",index:12}
+$execute if data storage mc_fs: ui.view.rows[12].opened run data modify storage mc_fs: ui.view.commands."$(token)54" set value {op:"toggle",index:12}
+$execute if data storage mc_fs: ui.view.rows[13] run data modify storage mc_fs: ui.view.commands."$(token)45" set value {op:"select",index:13}
+$execute if data storage mc_fs: ui.view.rows[13].opened run data modify storage mc_fs: ui.view.commands."$(token)55" set value {op:"toggle",index:13}
+$execute if data storage mc_fs: ui.view.rows[14] run data modify storage mc_fs: ui.view.commands."$(token)46" set value {op:"select",index:14}
+$execute if data storage mc_fs: ui.view.rows[14].opened run data modify storage mc_fs: ui.view.commands."$(token)56" set value {op:"toggle",index:14}
+$execute if data storage mc_fs: ui.view.rows[15] run data modify storage mc_fs: ui.view.commands."$(token)47" set value {op:"select",index:15}
+$execute if data storage mc_fs: ui.view.rows[15].opened run data modify storage mc_fs: ui.view.commands."$(token)57" set value {op:"toggle",index:15}
+
+$execute if data storage mc_fs: ui.view.parent run data modify storage mc_fs: ui.view.commands."$(token)30" set value {op:"copy"}
+$execute if data storage mc_fs: ui.view.rows if data storage mc_fs: ui.view.clip run data modify storage mc_fs: ui.view.commands."$(token)31" set value {op:"paste"}
+$execute if data storage mc_fs: ui.view.clip run data modify storage mc_fs: ui.view.commands."$(token)32" set value {op:"clear_clip"}
+$execute if data storage mc_fs: ui.view.rows run data modify storage mc_fs: ui.view.commands."$(token)33" set value {op:"import_form"}
+$execute if data storage mc_fs: ui.view.parent run data modify storage mc_fs: ui.view.commands."$(token)34" set value {op:"export",shell:"ps"}
+$execute if data storage mc_fs: ui.view.parent run data modify storage mc_fs: ui.view.commands."$(token)35" set value {op:"export",shell:"bash"}

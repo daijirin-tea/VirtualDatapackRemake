@@ -1,4 +1,11 @@
+execute if data storage mc_fs: ui.request{op:"export"} run return run function mc_fs:ui/clipboard/copy/main
+execute if data storage mc_fs: ui.request{op:"import_form"} run data modify storage mc_fs: ui.view.placeholder set value "$(bundle)"
+execute if data storage mc_fs: ui.request{op:"import_form"} run return run function mc_fs:ui/shell/import with storage mc_fs: ui.view
+execute if data storage mc_fs: ui.request{op:"import"} run return run function mc_fs:ui/shell/parse with storage mc_fs: ui.request
 execute if data storage mc_fs: ui.view.rows if data storage mc_fs: ui.view.parent run data modify storage mc_fs: ui.suffix set value "/"
+execute if data storage mc_fs: ui.request{op:"copy"} run return run function mc_fs:ui/clipboard/copy/main
+execute if data storage mc_fs: ui.request{op:"paste"} run return run function mc_fs:ui/clipboard/paste/main
+execute if data storage mc_fs: ui.request{op:"clear_clip"} run data remove storage mc_fs: ui.view.clip
 # 実行する処理は固定の選択肢から決める
 execute if data storage mc_fs: ui.request{op:"jump"} run data modify storage mc_fs: ui.view.key.path set from storage mc_fs: ui.request.path
 execute if data storage mc_fs: ui.request{op:"root"} run data modify storage mc_fs: ui.view.key.path set value ""
