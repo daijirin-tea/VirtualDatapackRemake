@@ -3,7 +3,7 @@
 # 本文を表示し、文字列だけ編集を許可します。
 #
 # @input storage mc_fs: ui.view.key: {path:string}
-# @output storage mc_fs: sessions: compound[]
+# @output storage mc_fs: sessions: compound
 
 function mc_fs:ui/content/main
 function mc_fs:ui/remember with storage mc_fs: ui

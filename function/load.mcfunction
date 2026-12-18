@@ -4,4 +4,6 @@ scoreboard objectives add mc_fs.success dummy
 execute unless data storage mc_fs: entries run data modify storage mc_fs: entries set value [{path:"",kind:"directory"}]
 
 # 再読込前の操作ボタンを失効させる
-data modify storage mc_fs: sessions set value []
+data modify storage mc_fs: sessions set value {}
+scoreboard objectives add mc_fs.ui trigger
+scoreboard players reset * mc_fs.ui

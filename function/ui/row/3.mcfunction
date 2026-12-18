@@ -1,1 +1,4 @@
-$tellraw @s [{text:"  ›  ",color:"gold",click_event:{action:"run_command",command:'function mc_fs:ui/action {request:{token:$(token),op:"select",index:3}}'}},{nbt:"ui.view.rows[3]",storage:"mc_fs:",color:"white",underlined:true}]
+$data modify storage mc_fs: ui.line set value {code:$(token)13,branch:" └ ",color:"white"}
+execute if data storage mc_fs: ui.view.rows[4] run data modify storage mc_fs: ui.line.branch set value " ├ "
+data modify storage mc_fs: ui.line.key.path set from storage mc_fs: ui.view.rows[3]
+function mc_fs:ui/row/render with storage mc_fs: ui.line

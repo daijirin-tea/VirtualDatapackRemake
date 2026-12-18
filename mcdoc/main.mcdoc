@@ -52,7 +52,12 @@ type Entry = (RootDirectory | Directory | FileEntry)
 
 // 画面の選択対象と一覧をプレイヤーごとに保持する
 struct Session {
-    uuid: int[] @ 4,
+    commands: struct {
+        [string]: struct {
+            op: string,
+            index?: int
+        }
+    },
     token: int,
     key: PathInput,
     parent?: string,
@@ -65,7 +70,10 @@ struct Session {
 dispatch minecraft:storage["mc_fs:"] to struct {
     // ルート、ディレクトリ、ファイルを格納する永続領域
     entries: [Entry],
-    sessions: [Session],
+    // プレイヤーの UUID をキーにする
+    sessions: struct {
+        [string]: Session
+    },
     ui?: struct {
         [string]: any
     },
