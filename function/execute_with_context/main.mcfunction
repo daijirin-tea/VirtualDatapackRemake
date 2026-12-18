@@ -3,7 +3,7 @@
 # ロードされたVDP上の関数を実行します
 #
 # @input storage vdp_remake: function_context[-1][0]: {path:string,arguments_compound?:compound,arguments_path?:string} - 名前空間は省略不可
-# @output result: int - 実行結果を返し、失敗時は return fail
+# @output result: int | void - 失敗時は return fail、明示的な戻り値がなければ void
 
 data modify storage vdp_remake: frames append value {}
 function vdp_remake:__frame__/input
