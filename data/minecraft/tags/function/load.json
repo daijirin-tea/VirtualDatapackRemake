@@ -1,5 +1,7 @@
 {
     "values": [
+        "nbt_util:load",
+        "mc_fs:load",
         "vdp_remake:load"
     ]
 }

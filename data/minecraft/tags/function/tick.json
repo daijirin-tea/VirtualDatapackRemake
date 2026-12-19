@@ -1,5 +1,7 @@
 {
     "values": [
+        "nbt_util:tick",
+        "mc_fs:tick",
         "vdp_remake:tick"
     ]
 }
