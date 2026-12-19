@@ -1,5 +1,7 @@
 # 仮想データパックの使い方
 
+VirtualDatapackRemake のコードと文書は OpenAI の Codex が作成しました。[VirtualDatapack](https://github.com/daijirin-tea/VirtualDatapack) をもとに作成しています。同梱する mc_fs と nbt_util はそれぞれのプロジェクトです。
+
 `mc26.4.1-v0.1.0` は mc_fs 上の `datapacks/` 直下をパック単位で読み込みます。データパックには `mc_fs` と `nbt_util` の名前空間を同梱しています。仮想関数は実際のワールドでコマンドを実行します。信頼できるパックだけを配置してください。
 
 ## 配置
