@@ -69,7 +69,20 @@ data remove storage vdp_remake: frames[-1]
 
 void の場合は `execute store` の保存先も更新されません。保存先を再利用する場合は呼び出し前に消去してください。フレーム出力は毎回初期化されるため、`execute unless data storage vdp_remake: frames[-1].output.success` で void を判定できます。
 
-旧版の呼び出し規約を使う場合は `function_context` に `[{path:"example:hello"}]` を追加して `vdp_remake:execute_with_context/main` を呼び、追加した配列を削除します。仮想パックの再読込をフレームから呼ぶ場合は空のフレームを積み、`vdp_remake:v_reload/main` の `output.logs` を取得してから外します。
+## 公開 API 一覧
+
+| 関数 | 入力と結果 |
+| --- | --- |
+| `vdp_remake:run/main` | `frames[-1].input` に `{path:string,arguments_compound?:compound,arguments_path?:string}` を指定し、仮想関数または関数タグを実行します。成否と戻り値は上表のとおりです。 |
+| `vdp_remake:reload` | 仮想パックを再読込し、ログを `storage vdp_remake: logs` に保存します。 |
+| `vdp_remake:v_reload/main` | 空のフレームを積んで呼び出します。再読込の診断を `frames[-1].output.logs: string[]` に返します。 |
+| `vdp_remake:mc_cmd/main` | マクロ引数 `{_:{_:string}}` にコマンド文字列を渡して実行します。仮想関数の呼び出しも解決します。実行結果をコマンドの成否と戻り値として返します。 |
+
+`run/main` の `arguments_path` は `storage example:data args` のような `data ... from` の取得元を表す文字列です。NBT を直接渡せる場合は `arguments_compound` を使用してください。フレームは呼び出し側で追加し、結果の取得後に取り除きます。
+
+`vdp_remake:load` と `vdp_remake:tick` はパックの初期化・定期処理用です。通常はパックの関数タグから呼ばれます。
+
+`execute_with_context/main` と `function_context` は実行処理の内部実装です。外部からの実行には `run/main` を使用してください。上表以外の関数や作業領域は内部実装として扱います。
 
 ## 対応範囲
 
