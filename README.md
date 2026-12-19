@@ -1,6 +1,6 @@
 # mc_fs の使い方
 
-`mc26.4.1-v0.1.0` は `nbt_util` の型判定と文字列分割を利用します。名前空間だけを取り込む場合はロード時に `mc_fs:load` と `nbt_util:load` を呼び出してください。
+`mc26.4.1-v0.1.0` は `nbt_util` の型判定と文字列分割を利用します。データパックには `nbt_util` 名前空間を同梱しています。mc_fs 名前空間だけを取り込む場合は `nbt_util` も用意し、ロード時に `mc_fs:load` と `nbt_util:load`、毎ティック `mc_fs:tick` と `nbt_util:tick` を呼び出してください。
 
 ## チャットからの操作
 
