@@ -1,0 +1,106 @@
+struct Frame {
+    input?: any,
+    output?: any,
+    data?: struct {
+        [string]: any
+    },
+    scores?: [struct {
+        objective: string,
+        score: int
+    }]
+}
+
+// ルートだけは親を持たない
+struct RootDirectory {
+    path: "",
+    kind: "directory"
+}
+
+struct Directory {
+    path: string,
+    parent: string,
+    kind: "directory"
+}
+
+struct FileEntry {
+    path: string,
+    parent: string,
+    kind: "file",
+    content: any
+}
+
+struct PathInput {
+    path: string
+}
+
+struct WriteInput {
+    path: string,
+    content: any
+}
+
+struct Failure {
+    ok: 0b,
+    error: ("invalid_path" | "missing_content" | "missing_parent" | "already_exists" | "not_found" | "not_directory" | "is_directory" | "not_empty" | "root")
+}
+
+type ChangeResult = (struct { ok: 1b } | Failure)
+type ReadResult = (struct { ok: 1b, content: any } | Failure)
+type ListResult = (struct { ok: 1b, paths: [string] } | Failure)
+type ExistsResult = (struct { ok: 1b, exists: 1b, kind: ("file" | "directory") } | struct { ok: 1b, exists: 0b } | Failure)
+
+type Entry = (RootDirectory | Directory | FileEntry)
+
+// 名前は表示用、キーは移動・開閉用の完全なパス
+struct TreeRow {
+    key: PathInput,
+    name: string,
+    branch: string,
+    kind: ("file" | "directory"),
+    opened?: (0b | 1b)
+}
+
+// 画面の選択対象と一覧をプレイヤーごとに保持する
+struct Clipboard {
+    name: string,
+    items: [struct {
+        path: string,
+        kind: ("file" | "directory"),
+        content?: any
+    }]
+}
+
+struct Session {
+    clip?: Clipboard,
+    commands: struct {
+        [string]: struct {
+            op: string,
+            shell?: ("ps" | "bash"),
+            index?: int,
+            path?: string
+        }
+    },
+    token: int,
+    key: PathInput,
+    parent?: string,
+    opened: [PathInput],
+    rows?: [TreeRow],
+    remaining?: [TreeRow],
+    previous?: [[TreeRow]],
+    field: string,
+    text: string
+}
+
+dispatch minecraft:storage["mc_fs:"] to struct {
+    // ルート、ディレクトリ、ファイルを格納する永続領域
+    entries: [Entry],
+    // プレイヤーの UUID をキーにする
+    sessions: struct {
+        [string]: Session
+    },
+    ui?: struct {
+        [string]: any
+    },
+    frames: [Frame],
+    w: Frame,
+    temp: Frame
+}

@@ -1,0 +1,2 @@
+$execute if data storage mc_fs: ui.view.rows run tellraw @s {text:"[シェルから読み込む]",color:"green",click_event:{action:"run_command",command:"trigger mc_fs.ui set $(token)33"}}
+$execute if data storage mc_fs: ui.view.parent run tellraw @s [{text:"書き出し  ",color:"gray"},{text:"[PowerShell] ",color:"aqua",click_event:{action:"run_command",command:"trigger mc_fs.ui set $(token)34"}},{text:"[Bash]",color:"aqua",click_event:{action:"run_command",command:"trigger mc_fs.ui set $(token)35"}}]

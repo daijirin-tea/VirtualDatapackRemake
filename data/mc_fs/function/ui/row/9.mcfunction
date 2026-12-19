@@ -1,0 +1,4 @@
+data modify storage mc_fs: ui.line set from storage mc_fs: ui.view.rows[9]
+$data modify storage mc_fs: ui.line.code set value $(token)41
+$data modify storage mc_fs: ui.line.toggle set value $(token)51
+function mc_fs:ui/row/render
